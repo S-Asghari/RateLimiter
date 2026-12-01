@@ -23,7 +23,7 @@ limiter.cleanup()       # evict idle clients (single cleanup thread)
 - **Why `deque`:** O(1) pop from the left and append to the right. A `list` pays O(n) per front removal.
 - **Early stop:** timestamps are appended in increasing order, so once the front is still live, everything behind it is too.
 - **Lazy eviction:** if the deque isn't full the client is under quota, so the front isn't even checked.
-- **Boundary choice:** a request exactly `window_seconds` old still counts (`>` in the eviction test). State this aloud in an interview.
+- **Boundary choice:** a request exactly `window_seconds` old still counts (`>` in the eviction test).
 - **Validation:** `max_requests = 0` is allowed (blocks everything); negative values and `window_seconds <= 0` raise `ValueError`. Validate before assigning any state.
 - **Clock:** `time.monotonic()`, not `time.time()`. The wall clock can jump backward, which would break timestamp ordering.
 
