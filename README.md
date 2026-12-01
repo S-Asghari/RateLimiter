@@ -52,7 +52,7 @@ Key points:
 - **`now` is read inside the client lock**, so timestamps in a deque stay sorted. Reading the clock before waiting for the lock could append an older timestamp behind a newer one.
 - **Relies on CPython** dict operations being safe under concurrent access.
 
-## Cleanup (bounding memory)
+## Cleanup
 
 Without cleanup the dict grows forever. A client is safe to remove when its newest timestamp has expired, or its deque is empty, since the entry is then equivalent to a brand-new client.
 
@@ -63,7 +63,7 @@ Without cleanup the dict grows forever. A client is safe to remove when its newe
 - **Lock order:** `cleanup` takes the client lock, then the creation lock. `allow()` never holds both at once, so there's no deadlock.
 - **Assumption:** only one `cleanup` runs at a time. Scheduling it (timer or background thread) is left to the caller.
 
-## Tests: what the code comments don't cover
+## Tests
 
 - **`ThreadPoolExecutor(max_workers=n_threads)`** is deliberate. The barrier needs all workers alive at once, so a smaller pool would deadlock it.
 - **Why exact counts:** with a huge window nothing can expire, so the number of `True` results per client must equal `max_requests` exactly. More means a race let extra requests through; fewer means a timestamp was lost.
