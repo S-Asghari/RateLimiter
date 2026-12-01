@@ -50,7 +50,7 @@ Key points:
 - **Double-checked locking:** check without the creation lock (fast path for existing clients), then re-check after acquiring it, because the first observation may be stale.
 - **One value per client:** `ClientDetails(queue, lock)` in a single dict means a client either fully exists or doesn't, with no half-created state to reason about.
 - **`now` is read inside the client lock**, so timestamps in a deque stay sorted. Reading the clock before waiting for the lock could append an older timestamp behind a newer one.
-- **Relies on CPython** dict operations being safe under concurrent access. Say so explicitly.
+- **Relies on CPython** dict operations being safe under concurrent access.
 
 ## Cleanup (bounding memory)
 
