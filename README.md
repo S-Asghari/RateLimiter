@@ -1,11 +1,11 @@
 # Thread-safe in-memory rate limiter (sliding window)
 
-A per-client rate limiter: each `client_id` may make at most `max_requests` requests in any rolling window of `window_seconds`. Pure Python, standard library only.
+Implemented a per-client rate limiter in which each `client_id` may make at most `max_requests` requests in any rolling window of `window_seconds`. The implementation uses pure Python and the standard library only.
 
 ```python
 limiter = RateLimiter(max_requests=3, window_seconds=10)
 limiter.allow("alice")  # True / False
-limiter.cleanup()       # evict idle clients (single cleanup thread)
+limiter.cleanup()       # Evicts idle clients (single cleanup thread)
 ```
 
 ## Files
